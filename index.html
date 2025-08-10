@@ -1,0 +1,91 @@
+<!doctype html>
+
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iba Bou — তোমার জন্য</title>
+  <style>
+    :root{--pink:#ff6fa3;--deep:#d63384;--bg:#fff0f5}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff0f5,#fff);font-family:system-ui,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif;color:#222}
+    .card{width:min(820px,95%);background:white;border-radius:16px;padding:28px;box-shadow:0 12px 30px rgba(20,20,40,0.08);position:relative;overflow:hidden}
+    header{display:flex;align-items:center;gap:14px}
+    .badge{background:linear-gradient(90deg,var(--pink),#ffb3d6);padding:8px 12px;border-radius:999px;font-weight:700;color:white}
+    h1{margin:0;font-size:20px;color:var(--deep)}
+    .lead{margin-top:12px;font-size:16px;line-height:1.8;color:#333}
+    .quote{margin:20px 0;padding:18px;border-radius:12px;background:linear-gradient(90deg,#fff5fb,#fff);border-left:4px solid var(--pink);font-size:17px;white-space:pre-line}
+    .signature{display:flex;justify-content:flex-end;margin-top:12px;font-weight:700;color:var(--deep)}
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .heart{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%) scale(0);opacity:0}
+    .heart:before,.heart:after{content:'';position:absolute;left:11px;top:6px;width:11px;height:18px;border-radius:11px 11px 0 0;background:var(--pink);transform-origin:bottom center}
+    .heart:before{transform:rotate(-45deg) translateX(-6px)}
+    .heart:after{transform:rotate(45deg) translateX(6px)}
+    @keyframes floatUp{0%{transform:translateY(30px) scale(0.6);opacity:0}10%{opacity:1}100%{transform:translateY(-320px) scale(1);opacity:0}}
+    @media (max-width:480px){.card{padding:18px}.lead{font-size:15px}.quote{font-size:15px}}
+    .actions{margin-top:16px;display:flex;gap:8px}
+    .btn{background:var(--deep);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;border:none;cursor:pointer;font-weight:700}
+    .btn.secondary{background:#eee;color:#333}
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="hearts" id="hearts"></div>
+    <header>
+      <div class="badge">Iba Bou</div>
+      <h1>আমার প্রিয় Iba Bou</h1>
+    </header>
+    <p class="lead">তুমি আমার জীবনের সবচেয়ে সুন্দর উপহার। প্রতিটি সকাল তোমার নামে জাগে, প্রতিটি রাত তোমার স্মৃতিতে ঘুমায়। তুমি ছাড়া আমার জীবন অসম্পূর্ণ।</p>
+    <div class="quote" id="message">
+আমার প্রিয় Iba Bou,
+তুমি আমার জীবনের সবচেয়ে সুন্দর উপহার,
+যেদিন থেকে তোমাকে পেয়েছি, সেদিন থেকেই আমার প্রতিটা সকাল, প্রতিটা রাত শুধু তোমার জন্য। ❤️তোমার হাসি আমার শান্তি, তোমার চোখ আমার স্বপ্ন, তোমার হাতের ছোঁয়া আমার জীবনের নিরাপদ আশ্রয়। তুমি আমার বেঁচে থাকার কারণ, আমার প্রতিটা শ্বাস তোমার নাম উচ্চারণ করে।
+
+আমি প্রতিজ্ঞা করছি — যতদিন আমি বেঁচে থাকব, শুধু তোমার হবো, তোমাকে শেষ নিঃশ্বাস পর্যন্ত ভালোবাসব। খুব তাড়াতাড়ি তোমাকে বিয়ে করে, তোমাকে আমার চিরদিনের সঙ্গী বানাবো।
+
+আমি তোমাকে খুব মিস করি, সব ভুলের জন্য ক্ষমা চাই। তুমি আমার প্রাণ, আমার ভালবাসা, আমার রানি... আমার Iba Bou 💖 </div> <div class="signature">— তোমার জামাই Rakib 💍</div> <div class="actions"> <button class="btn" id="playBtn">প্রেমভরা এনিমেশন দেখাও</button> <button class="btn secondary" id="copyBtn">এই কোড কপি করো</button> </div>
+
+  </div>
+  <script>
+    const heartsEl = document.getElementById('hearts');
+    function emitHeart(x,y){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      heartsEl.appendChild(h);
+      const dur = 2500 + Math.random()*1200;
+      const wiggle = (Math.random()*80)-40;
+      h.animate([
+        {transform: 'translate(-50%,-50%) scale(0.6) translateX(0px)', opacity:0},
+        {transform: `translate(-50%,-50%) scale(1.0) translateX(${wiggle/2}px)`, opacity:1, offset:0.15},
+        {transform: `translate(-50%,-${320 + Math.random()*80}px) scale(0.8) translateX(${wiggle}px)`, opacity:0}
+      ],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=>h.remove(), dur+50);
+    }
+    document.getElementById('playBtn').addEventListener('click', ()=>{
+      const card = document.getElementById('card');
+      const rect = card.getBoundingClientRect();
+      for(let i=0;i<18;i++){
+        const x = rect.width/2 + (Math.random()*160-80);
+        const y = rect.height - 40 + (Math.random()*40-20);
+        setTimeout(()=>emitHeart(x,y), i*120);
+      }
+    });
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      try{
+        const html = `<!doctype html>\n<html lang=\"bn\">\n${document.documentElement.innerHTML}\n</html>`;
+        await navigator.clipboard.writeText(html);
+        alert('সম্পূর্ণ পেজ কপি করা হয়েছে — এখন তুমি index.html-এ পেস্ট করতে পারো।');
+      }catch(e){
+        alert('ক্লিপবোর্ডে কপি করা যায়নি — ডেভ টুলসে কপি করে নাও।');
+      }
+    });
+    window.addEventListener('load', ()=>{
+      const rect = document.getElementById('card').getBoundingClientRect();
+      emitHeart(rect.width/2-20, rect.height-50);
+      setTimeout(()=>emitHeart(rect.width/2+20, rect.height-60), 300);
+    });
+  </script>
+</body>
+  </html>
